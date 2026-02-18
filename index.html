@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emotional Intelligence — 5 Components</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #e8e8e8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: 'Open Sans', sans-serif;
+    padding: 40px 20px;
+  }
+
+  h1.page-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 36px;
+    text-align: center;
+  }
+
+  /* ── DIAGRAM CONTAINER ── */
+  .diagram {
+    position: relative;
+    width: 600px;
+    height: 600px;
+    flex-shrink: 0;
+  }
+
+  /* ── DARK RING ── */
+  .ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 380px;
+    height: 380px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #2e2e2e;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.35);
+  }
+
+  /* ── CENTER CIRCLE ── */
+  .center-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 220px;
+    height: 220px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #d9d9d9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 5;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  .center-circle span {
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #2e2e2e;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1.25;
+    padding: 0 20px;
+  }
+
+  /* ── CARD (gray rect behind circle) ── */
+  .card {
+    position: absolute;
+    background: #d4d4d4;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  /* ── COMPONENT CIRCLE ── */
+  .node {
+    position: absolute;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  }
+
+  .node:hover {
+    transform: translate(-50%, -50%) scale(1.08) !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  .node span {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    line-height: 1.35;
+    padding: 0 14px;
+  }
+
+  /* ── SELECTED BORDER (blue box like original) ── */
+  .node.selected::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border: 3px solid #2a6dd9;
+    border-radius: 6px;
+    pointer-events: none;
+  }
+
+  /* ─── POSITIONS ─── 
+     Top: Self-Awareness    (12 o'clock)
+     Right: Self-Regulation  (3 o'clock)  
+     Bottom-right: Motivation (5 o'clock)
+     Bottom-left: Empathy     (7 o'clock)
+     Left: Social Skills      (9 o'clock)
+  ─────────────────────── */
+
+  /* TOP — Self Awareness */
+  .card-top {
+    width: 130px; height: 80px;
+    top: 28px; left: 50%;
+    transform: translateX(-50%);
+  }
+  .node-top {
+    width: 130px; height: 130px;
+    top: 82px; left: 50%;
+    transform: translate(-50%, -50%);
+    background: #f0962c;
+  }
+
+  /* RIGHT — Self Regulation */
+  .card-right {
+    width: 80px; height: 120px;
+    top: 50%; right: 30px;
+    transform: translateY(-50%);
+  }
+  .node-right {
+    width: 120px; height: 120px;
+    top: 50%; right: 54px;
+    transform: translateY(-50%) translateX(50%);
+    background: #c8861e;
+  }
+
+  /* BOTTOM-RIGHT — Motivation */
+  .card-br {
+    width: 130px; height: 80px;
+    bottom: 60px; right: 70px;
+  }
+  .node-br {
+    width: 120px; height: 120px;
+    bottom: 62px; right: 96px;
+    transform: translateY(50%);
+    background: #c85a50;
+  }
+
+  /* BOTTOM-LEFT — Empathy */
+  .card-bl {
+    width: 130px; height: 80px;
+    bottom: 60px; left: 70px;
+  }
+  .node-bl {
+    width: 120px; height: 120px;
+    bottom: 62px; left: 96px;
+    transform: translateY(50%);
+    background: #3a5a7a;
+  }
+
+  /* LEFT — Social Skills */
+  .card-left {
+    width: 80px; height: 120px;
+    top: 50%; left: 30px;
+    transform: translateY(-50%);
+  }
+  .node-left {
+    width: 130px; height: 130px;
+    top: 50%; left: 54px;
+    transform: translateY(-50%) translateX(-50%);
+    background: #3aada8;
+  }
+
+  /* ── TOOLTIP PANEL ── */
+  .tooltip-panel {
+    width: 600px;
+    margin-top: 32px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    overflow: hidden;
+    display: none;
+    animation: slideUp 0.3s ease both;
+  }
+
+  .tooltip-panel.visible { display: block; }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .tp-header {
+    padding: 20px 28px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .tp-icon {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .tp-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #2e2e2e;
+  }
+
+  .tp-subtitle {
+    font-size: 13px;
+    color: #888;
+    margin-top: 2px;
+  }
+
+  .tp-body {
+    padding: 0 28px 8px;
+  }
+
+  .tp-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #444;
+    margin-bottom: 16px;
+  }
+
+  .tp-strategies-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 10px;
+  }
+
+  .tp-strategies {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .tp-strategy {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    color: #444;
+    line-height: 1.5;
+  }
+
+  .tp-strategy-num {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── SOURCE CREDIT ── */
+  .source {
+    margin-top: 20px;
+    font-size: 11px;
+    color: #aaa;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+  .source a { color: #888; }
+</style>
+</head>
+<body>
+
+<h1 class="page-title">5 Components of Emotional Intelligence</h1>
+
+<div class="diagram">
+
+  <!-- DARK RING -->
+  <div class="ring"></div>
+
+  <!-- CENTER -->
+  <div class="center-circle">
+    <span>Emotional<br>Intelligence</span>
+  </div>
+
+  <!-- CARDS (gray backgrounds) -->
+  <div class="card card-top"></div>
+  <div class="card card-right"></div>
+  <div class="card card-br"></div>
+  <div class="card card-bl"></div>
+  <div class="card card-left"></div>
+
+  <!-- NODE: Self Awareness (TOP) — selected by default -->
+  <div class="node node-top selected" id="node-awareness" onclick="activate('awareness')">
+    <span>Self<br>Awareness</span>
+  </div>
+
+  <!-- NODE: Self Regulation (RIGHT) -->
+  <div class="node node-right" id="node-regulation" onclick="activate('regulation')" style="transform: translateY(-50%) translateX(50%);">
+    <span>Self<br>Regulation</span>
+  </div>
+
+  <!-- NODE: Motivation (BOTTOM-RIGHT) -->
+  <div class="node node-br" id="node-motivation" onclick="activate('motivation')" style="transform: translateY(50%);">
+    <span>Motivation</span>
+  </div>
+
+  <!-- NODE: Empathy (BOTTOM-LEFT) -->
+  <div class="node node-bl" id="node-empathy" onclick="activate('empathy')" style="transform: translateY(50%);">
+    <span>Empathy</span>
+  </div>
+
+  <!-- NODE: Social Skills (LEFT) -->
+  <div class="node node-left" id="node-social" onclick="activate('social')" style="transform: translateY(-50%) translateX(-50%);">
+    <span>Social<br>Skills</span>
+  </div>
+
+</div>
+
+<!-- TOOLTIP PANEL -->
+<div class="tooltip-panel visible" id="tooltip-panel">
+  <div class="tp-header">
+    <div class="tp-icon" id="tp-icon"></div>
+    <div>
+      <div class="tp-title" id="tp-title"></div>
+      <div class="tp-subtitle" id="tp-subtitle"></div>
+    </div>
+  </div>
+  <div class="tp-body">
+    <p class="tp-desc" id="tp-desc"></p>
+    <div class="tp-strategies-title">7 Development Strategies</div>
+    <div class="tp-strategies" id="tp-strategies"></div>
+  </div>
+</div>
+
+<p class="source">Source: <a href="https://ewfinternational.com/5-components-emotional-intelligence-effective-leadership/" target="_blank">EWF International — 5 Components of Emotional Intelligence</a> · Based on Daniel Goleman's EQ Framework</p>
+
+<script>
+const data = {
+  awareness: {
+    color: '#f0962c',
+    title: 'Self-Awareness',
+    subtitle: 'Know Thyself',
+    desc: 'To be self-aware means you have a thorough recognition of your personal strengths and weaknesses. You know when to step back and question your emotional state and thoughts before acting — understanding why you feel a particular way and how it affects the people around you.',
+    strategies: [
+      'Be mindful of your strengths, weaknesses, thoughts & emotions',
+      'Identify your triggers to help manage your own emotions',
+      'Keep a journal to reflect and learn from your experiences',
+      'Consider how your actions affect those around you',
+      'Use positive self-talk daily',
+      'Develop a growth mindset',
+      'Take psychometric assessments (e.g. Lumina Spark)'
+    ]
+  },
+  regulation: {
+    color: '#c8861e',
+    title: 'Self-Regulation',
+    subtitle: 'Channel, Don\'t Suppress',
+    desc: 'To self-regulate is to turn negative thoughts and feelings into positive ones and know when to pause between emotions and subsequent actions. A leader who self-regulates can channel negative emotions in a productive rather than a destructive manner — staying composed under pressure.',
+    strategies: [
+      'Be attentive to your thoughts and feelings',
+      'Accept your emotions and build emotional resilience',
+      'Develop distress tolerance skills',
+      'View every new challenge as an opportunity',
+      'Know there is always a choice in how you respond',
+      'Take responsibility for your actions',
+      'Stay mindful of your moral values while leading'
+    ]
+  },
+  motivation: {
+    color: '#c85a50',
+    title: 'Motivation',
+    subtitle: 'The Internal Drive',
+    desc: 'Self-motivation is a critical component of emotional intelligence for leaders. A driven manager is passionate, dedicated, and highly focused on achieving goals. Motivated leaders exude optimism — and optimism is infectious, lifting team morale and drive.',
+    strategies: [
+      'Set small, measurable, and realistic goals',
+      'Introduce interesting challenges to keep up momentum',
+      'Celebrate incremental achievements, not just end goals',
+      'Find intelligent ways to turn obstacles into opportunities',
+      'Be mindful of your role\'s direct effect on your team',
+      'Reflect on your progress and look for ways to improve',
+      'Stay open to change'
+    ]
+  },
+  empathy: {
+    color: '#3a5a7a',
+    title: 'Empathy',
+    subtitle: 'I Sense Your Pain',
+    desc: 'Emotionally intelligent leaders can walk in another person\'s shoes. Understanding managers are approachable, and they listen. The upshot is engaged teams and harmonious workplace cultures. Empathy shows strength, not weakness — it helps leaders bond through compassion.',
+    strategies: [
+      'Listen to others more without interrupting',
+      'Put yourself in someone else\'s shoes, especially during disagreement',
+      'Recognize and show appreciation for team members',
+      'Be open to sharing your feelings where appropriate',
+      'Volunteer for a role in a worthy community cause',
+      'Practice loving-kindness meditation or mindfulness',
+      'Work on your body language and reading that of others'
+    ]
+  },
+  social: {
+    color: '#3aada8',
+    title: 'Social Skills',
+    subtitle: 'Effective Communication',
+    desc: 'Leaders with good social skills are very approachable, easy to talk to, and strong team players. Effective communication helps build meaningful, mutually respectful relationships. Studies show emotional and social skills are 4X more significant than IQ in professional success.',
+    strategies: [
+      'Show genuine interest in other people',
+      'Enhance verbal and non-verbal communication skills',
+      'Observe and learn from the social skills of others',
+      'Practice confident, warm eye contact',
+      'Ask open-ended questions (not yes/no)',
+      'Develop a repertoire of icebreaker questions',
+      'Listen more and practice active listening'
+    ]
+  }
+};
+
+let current = 'awareness';
+
+function activate(key) {
+  // Remove selected from all
+  document.querySelectorAll('.node').forEach(n => n.classList.remove('selected'));
+  // Add selected to clicked
+  document.getElementById('node-' + key).classList.add('selected');
+
+  current = key;
+  const d = data[key];
+  const panel = document.getElementById('tooltip-panel');
+
+  document.getElementById('tp-icon').style.background = d.color;
+  document.getElementById('tp-title').textContent = d.title;
+  document.getElementById('tp-subtitle').textContent = d.subtitle;
+  document.getElementById('tp-desc').textContent = d.desc;
+
+  const strat = document.getElementById('tp-strategies');
+  strat.innerHTML = d.strategies.map((s, i) => `
+    <div class="tp-strategy">
+      <div class="tp-strategy-num" style="background:${d.color}">${i+1}</div>
+      <span>${s}</span>
+    </div>
+  `).join('');
+
+  panel.classList.remove('visible');
+  void panel.offsetWidth;
+  panel.classList.add('visible');
+}
+
+// Init with Self Awareness
+activate('awareness');
+</script>
+</body>
+</html>
